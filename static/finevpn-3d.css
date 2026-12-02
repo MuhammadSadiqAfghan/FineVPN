@@ -1,0 +1,221 @@
+/* FineVPN 3D interface layer — additive overrides; existing page behavior is preserved. */
+:root {
+  --fv-ink: #050914;
+  --fv-panel: #0d1729;
+  --fv-panel-hi: #14243b;
+  --fv-cyan: #64f5e0;
+  --fv-blue: #398cff;
+  --fv-violet: #9b80ff;
+  --fv-line: rgba(115, 230, 255, .19);
+  --fv-shadow: 0 22px 48px rgba(0,0,0,.42), 0 7px 16px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.10);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background-color: var(--fv-ink) !important;
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgba(26, 191, 255, .15), transparent 34%),
+    radial-gradient(ellipse at 88% 16%, rgba(130, 80, 255, .14), transparent 31%),
+    radial-gradient(ellipse at 52% 100%, rgba(19, 218, 201, .09), transparent 42%),
+    linear-gradient(145deg, #040711 0%, #091426 52%, #060a16 100%) !important;
+  background-attachment: fixed;
+}
+body::before { opacity: .7; }
+
+/* Deep glass surfaces with a metallic upper edge. */
+.card, .glass-card, .users-card, .panel, .head, .top, .box,
+.server-card, .traffic-card, .stat, .client-card, .config,
+.user-row, .modal, .hero, .section, .sub-box, .creator,
+.developer-box, .summary, .summary-item, .traffic-metric,
+.info-box, .form-card, .usage-card {
+  border-color: var(--fv-line) !important;
+  box-shadow: var(--fv-shadow), inset 0 -1px 0 rgba(0,0,0,.38) !important;
+  background-image: linear-gradient(145deg, rgba(24,42,68,.80), rgba(7,13,27,.96)) !important;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease, border-color .28s ease, filter .28s ease;
+}
+.card::before, .card::after, .glass-card::before, .client-card::before {
+  pointer-events: none;
+}
+.card::before, .glass-card::before, .client-card::before {
+  content: "";
+  position: absolute;
+  inset: 1px 14% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(180,255,255,.55), rgba(150,130,255,.4), transparent);
+  opacity: .9;
+}
+
+/* Tactile 3D cards. JS only applies tilt on fine-pointer desktop devices. */
+[data-fine-tilt] {
+  transform: perspective(1100px) rotateX(var(--fv-rx, 0deg)) rotateY(var(--fv-ry, 0deg)) translateZ(0);
+  will-change: transform;
+}
+[data-fine-tilt]:hover {
+  border-color: rgba(100,245,224,.36) !important;
+  box-shadow: 0 28px 58px rgba(0,0,0,.48), 0 0 28px rgba(45,179,255,.10), inset 0 1px 0 rgba(255,255,255,.15) !important;
+}
+
+/* The actual supplied logo URL is used wherever FineVPN branding appears. */
+img[src*="copilot-image-1793563203439"], .brand-logo, .header-logo, .logo-wrap img, img.logo {
+  border: 1px solid rgba(115,230,255,.36) !important;
+  border-radius: 16px !important;
+  background: linear-gradient(145deg, #152a4b, #050b19) !important;
+  box-shadow: 0 9px 18px rgba(0,0,0,.45), 0 0 18px rgba(25,151,255,.24), inset 0 1px 1px rgba(255,255,255,.35) !important;
+  filter: drop-shadow(0 5px 8px rgba(0,0,0,.44));
+  transform: translateZ(18px);
+}
+.logo-wrap {
+  perspective: 700px;
+  filter: drop-shadow(0 13px 18px rgba(0,0,0,.42));
+}
+.logo-wrap img, .header-logo, .brand-logo, img.logo {
+  transition: transform .35s ease, filter .35s ease;
+}
+.logo-wrap:hover img, .header-logo:hover, .brand-logo:hover, img.logo:hover {
+  transform: perspective(600px) rotateY(-8deg) rotateX(5deg) translateY(-3px) scale(1.035);
+  filter: drop-shadow(0 10px 14px rgba(32,164,255,.28));
+}
+
+/* Metallic side navigation and inset active state. */
+.sidebar {
+  background: linear-gradient(155deg, rgba(15,29,51,.98), rgba(4,9,21,.98)) !important;
+  box-shadow: 12px 0 35px rgba(0,0,0,.42), inset -1px 0 0 rgba(255,255,255,.05), inset 0 1px 0 rgba(255,255,255,.08) !important;
+  border-color: rgba(95,218,255,.15) !important;
+}
+.nav-item {
+  transform: translateZ(0);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease !important;
+}
+.nav-item:hover, .nav-item.active {
+  transform: translateX(-3px) translateZ(8px);
+  box-shadow: 0 8px 18px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.1) !important;
+}
+
+/* Real controls retain their existing href / onclick / submit behavior. */
+button, .btn, .btn-add, .client-btn, .lang-btn, .language-btn,
+.password-toggle, .btn-back, .filter-tab, .small-btn, .action,
+.copy-btn, .quick-import, .plan-card, .preset, .mobile-menu {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transform: translateZ(0);
+  transition: transform .16s ease, filter .2s ease, box-shadow .2s ease, border-color .2s ease !important;
+  box-shadow: 0 5px 0 rgba(0,0,0,.30), 0 9px 18px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.22) !important;
+}
+button::after, .btn::after, .btn-add::after, .client-btn::after,
+.lang-btn::after, .language-btn::after, .password-toggle::after,
+.btn-back::after, .filter-tab::after, .small-btn::after, .action::after,
+.copy-btn::after, .quick-import::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -70%;
+  width: 48%;
+  transform: skewX(-22deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+  transition: left .55s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+button:hover::after, .btn:hover::after, .btn-add:hover::after,
+.client-btn:hover::after, .lang-btn:hover::after, .language-btn:hover::after,
+.password-toggle:hover::after, .btn-back:hover::after, .filter-tab:hover::after,
+.small-btn:hover::after, .action:hover::after, .copy-btn:hover::after,
+.quick-import:hover::after { left: 125%; }
+button:hover, .btn:hover, .btn-add:hover, .client-btn:hover,
+.lang-btn:hover, .language-btn:hover, .password-toggle:hover,
+.btn-back:hover, .filter-tab:hover, .small-btn:hover, .action:hover,
+.copy-btn:hover, .quick-import:hover {
+  transform: translateY(-2px) translateZ(9px);
+  filter: brightness(1.12) saturate(1.08);
+  box-shadow: 0 7px 0 rgba(0,0,0,.28), 0 14px 22px rgba(0,0,0,.28), 0 0 18px rgba(70,190,255,.12), inset 0 1px 0 rgba(255,255,255,.28) !important;
+}
+button:active, .btn:active, .btn-add:active, .client-btn:active,
+.lang-btn:active, .language-btn:active, .password-toggle:active,
+.btn-back:active, .filter-tab:active, .small-btn:active, .action:active,
+.copy-btn:active, .quick-import:active {
+  transform: translateY(3px) scale(.985) !important;
+  box-shadow: 0 1px 0 rgba(0,0,0,.35), inset 0 2px 5px rgba(0,0,0,.2) !important;
+}
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--fv-cyan) !important;
+  outline-offset: 3px;
+}
+
+/* Better physical depth for usage gauge, metrics, and config surfaces. */
+.usage-circle { filter: drop-shadow(0 16px 16px rgba(0,0,0,.36)); transform: translateZ(12px); }
+.circle-inner { box-shadow: inset 0 9px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.14), 0 12px 24px rgba(0,0,0,.35), 0 0 24px rgba(55,180,255,.12) !important; }
+.stat, .info-box, .traffic-metric, .summary-item {
+  background: linear-gradient(145deg, rgba(25,47,74,.88), rgba(6,13,28,.95)) !important;
+}
+.client-card, .config, .config-box, .user-row {
+  box-shadow: 0 13px 24px rgba(0,0,0,.27), inset 0 1px 0 rgba(255,255,255,.07) !important;
+}
+.client-card:hover, .config:hover, .user-row:hover {
+  transform: translateY(-4px) perspective(900px) rotateX(1deg);
+  border-color: rgba(100,245,224,.34) !important;
+}
+
+/* Brighter but controlled input surfaces. */
+input, select, textarea, .input, .search-box, .sub-input {
+  background: linear-gradient(150deg, rgba(3,10,24,.98), rgba(12,26,46,.96)) !important;
+  border-color: rgba(94,180,222,.25) !important;
+  box-shadow: inset 0 3px 8px rgba(0,0,0,.38), 0 1px 0 rgba(255,255,255,.035) !important;
+}
+input:focus, select:focus, textarea:focus, .input:focus, .search-box:focus, .sub-input:focus {
+  border-color: rgba(100,245,224,.62) !important;
+  box-shadow: 0 0 0 3px rgba(100,245,224,.08), inset 0 2px 7px rgba(0,0,0,.3) !important;
+}
+
+/* Keep dense pages readable and touch-friendly. */
+@media (max-width: 720px) {
+  body { background-attachment: scroll; }
+  .card, .glass-card, .users-card, .panel, .head, .top, .box,
+  .server-card, .traffic-card, .stat, .client-card, .config,
+  .user-row, .modal, .hero, .section, .sub-box, .creator,
+  .developer-box, .summary, .summary-item, .traffic-metric,
+  .info-box, .form-card, .usage-card { box-shadow: 0 12px 27px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08) !important; }
+  [data-fine-tilt] { transform: none !important; }
+  button, .btn, .btn-add, .client-btn, .lang-btn, .language-btn,
+  .password-toggle, .btn-back, .filter-tab, .small-btn, .action,
+  .copy-btn, .quick-import { min-height: 40px; }
+  .client-card { padding: 12px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+/* Final polish: layered edges and illuminated identity. */
+.card, .glass-card, .users-card, .panel, .head, .top, .box,
+.server-card, .traffic-card, .stat, .client-card, .config,
+.modal, .hero, .section, .sub-box, .creator, .summary {
+  position: relative;
+  isolation: isolate;
+}
+.brand-name, .brand h1, .header-title h1, .page-title h1,
+.login-wrap h1, .brand h1 {
+  text-shadow: 0 2px 0 rgba(0,0,0,.62), 0 0 18px rgba(67,186,255,.28);
+}
+.brand-sub, .brand-version {
+  text-shadow: 0 0 12px rgba(100,245,224,.35);
+}
+.status-dot, .status-dot::after {
+  box-shadow: 0 0 9px currentColor, 0 0 18px rgba(100,245,224,.34);
+}
+.client-icon, .stat-icon, .card-title-icon, .nav-icon {
+  filter: drop-shadow(0 3px 4px rgba(0,0,0,.35));
+}
+button::after, .btn::after, .btn-add::after, .client-btn::after,
+.lang-btn::after, .language-btn::after, .password-toggle::after,
+.btn-back::after, .filter-tab::after, .small-btn::after, .action::after,
+.copy-btn::after, .quick-import::after {
+  z-index: 2;
+  opacity: 0;
+}
+button:hover::after, .btn:hover::after, .btn-add:hover::after,
+.client-btn:hover::after, .lang-btn:hover::after, .language-btn:hover::after,
+.password-toggle:hover::after, .btn-back:hover::after, .filter-tab:hover::after,
+.small-btn:hover::after, .action:hover::after, .copy-btn:hover::after,
+.quick-import:hover::after { opacity: 1; }

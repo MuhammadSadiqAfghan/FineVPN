@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#58E1D0"/><stop offset=".55" stop-color="#547CFF"/><stop offset="1" stop-color="#A78BFA"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="512" height="512" rx="112" fill="#0B1020"/>
+<path d="M256 55 411 117v112c0 104-64 176-155 224C165 405 101 333 101 229V117z" fill="none" stroke="url(#g)" stroke-width="22" filter="url(#glow)"/>
+<path d="M333 155H188v76h112v69H188v77h-55V155h200z" fill="url(#g)"/>
+<path d="M354 238c-34 0-61 27-61 61s27 61 61 61 61-27 61-61-27-61-61-61zm0 35a26 26 0 1 1 0 52 26 26 0 0 1 0-52z" fill="#EAFBFF"/>
+<text x="256" y="456" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="34" fill="#EAFBFF">FineVPN</text>
+</svg>
