@@ -1,0 +1,5 @@
+# Caddy obtains and renews HTTPS certificates automatically for this domain.
+{$DOMAIN} {
+    encode zstd gzip
+    reverse_proxy finevpn:8080
+}

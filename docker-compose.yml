@@ -1,0 +1,51 @@
+services:
+  finevpn:
+    build: .
+    container_name: finevpn
+    restart: unless-stopped
+    expose:
+      - "8080"
+    environment:
+      PORT: "8080"
+      FLASK_PORT: "5000"
+      DATA_DIR: /data
+      ADMIN_USER: ${ADMIN_USER:-Admin}
+      ADMIN_PASS: ${ADMIN_PASS:?Set ADMIN_PASS in .env}
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
+      COOKIE_SECURE: "1"
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:?Set PUBLIC_BASE_URL in .env}
+      VPN_HOST: ${VPN_HOST:?Set VPN_HOST in .env}
+      VPN_PORT: ${VPN_PORT:-443}
+      VPN_TLS: ${VPN_TLS:-1}
+      STATS_POLL_SECONDS: ${STATS_POLL_SECONDS:-15}
+    volumes:
+      - finevpn-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: finevpn-caddy
+    restart: unless-stopped
+    depends_on:
+      finevpn:
+        condition: service_healthy
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  finevpn-data:
+  caddy-data:
+  caddy-config:

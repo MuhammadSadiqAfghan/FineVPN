@@ -1,0 +1,8 @@
+__pycache__
+*.py[cod]
+.env
+users.db
+*.db
+instance_secret.key
+initial_admin_password.txt
+panel_settings.json
