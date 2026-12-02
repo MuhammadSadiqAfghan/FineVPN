@@ -1,0 +1,36 @@
+name: validate
+on:
+  push:
+  pull_request:
+jobs:
+  python-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile Python sources
+        run: python -m compileall -q app.py entrypoint.py
+      - name: Parse Jinja templates and static HTML
+        run: |
+          pip install "Jinja2>=3.1,<4"
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from jinja2 import Environment
+
+          class Check(HTMLParser):
+              pass
+
+          env = Environment()
+          for page in Path('templates').glob('*.html'):
+              text = page.read_text(encoding='utf-8')
+              env.parse(text)
+              parser = Check()
+              parser.feed(text)
+              parser.close()
+          print('Templates parsed successfully')
+          PY
+      - name: Build Docker image
+        run: docker build -t finevpn-ci .
